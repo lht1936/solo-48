@@ -10,6 +10,7 @@
 		AppDelegate_swift = {isa = PBXBuildFile; fileRef = AppDelegate_swift_ref; };
 		AppTimeTrackerApp_swift = {isa = PBXBuildFile; fileRef = AppTimeTrackerApp_swift_ref; };
 		AppUsageRecord_swift = {isa = PBXBuildFile; fileRef = AppUsageRecord_swift_ref; };
+		Assets_xcassets = {isa = PBXBuildFile; fileRef = Assets_xcassets_ref; };
 		CategoryEditorView_swift = {isa = PBXBuildFile; fileRef = CategoryEditorView_swift_ref; };
 		DataAggregationService_swift = {isa = PBXBuildFile; fileRef = DataAggregationService_swift_ref; };
 		DataStorageService_swift = {isa = PBXBuildFile; fileRef = DataStorageService_swift_ref; };
@@ -25,6 +26,7 @@
 		AppDelegate_swift_ref = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AppTimeTrackerApp_swift_ref = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTimeTrackerApp.swift; sourceTree = "<group>"; };
 		AppUsageRecord_swift_ref = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUsageRecord.swift; sourceTree = "<group>"; };
+		Assets_xcassets_ref = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CategoryEditorView_swift_ref = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryEditorView.swift; sourceTree = "<group>"; };
 		DataAggregationService_swift_ref = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataAggregationService.swift; sourceTree = "<group>"; };
 		DataStorageService_swift_ref = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStorageService.swift; sourceTree = "<group>"; };
@@ -103,6 +105,7 @@
 		Resources = {
 			isa = PBXGroup;
 			children = (
+				Assets_xcassets_ref,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -181,6 +184,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				Assets_xcassets,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

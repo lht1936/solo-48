@@ -1,5 +1,6 @@
 import Foundation
 import AppKit
+import UserNotifications
 
 class AppMonitorService: ObservableObject {
     static let shared = AppMonitorService()
@@ -64,10 +65,7 @@ class AppMonitorService: ObservableObject {
     }
     
     private func updateDuration() {
-        guard let bundleId = currentAppBundleId,
-              let startTime = currentAppStartTime else { return }
-        
-        let currentDuration = Date().timeIntervalSince(startTime)
+        guard let bundleId = currentAppBundleId else { return }
         
         var updatedDurations = appDurations
         updatedDurations[bundleId] = (updatedDurations[bundleId] ?? 0) + 1
@@ -112,11 +110,13 @@ class AppMonitorService: ObservableObject {
     }
     
     private func sendReminder() {
-        let notification = NSUserNotification()
-        notification.title = "使用时长提醒"
-        notification.informativeText = "今日屏幕使用时间已达到上限，请注意休息！"
-        notification.soundName = NSUserNotificationDefaultSoundName
-        NSUserNotificationCenter.default.deliver(notification)
+        let content = UNMutableNotificationContent()
+        content.title = "使用时长提醒"
+        content.body = "今日屏幕使用时间已达到上限，请注意休息！"
+        content.sound = .default
+        
+        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
+        UNUserNotificationCenter.current().add(request)
     }
     
     func stopMonitoring() {
