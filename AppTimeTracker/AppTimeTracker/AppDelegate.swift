@@ -1,7 +1,7 @@
 import Cocoa
 import SwiftUI
 
-class AppDelegate: NSObject, NSApplicationDelegate {
+class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var statusItem: NSStatusItem!
     var popover: NSPopover!
     var mainWindow: NSWindow!
@@ -36,7 +36,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private func setupMainWindow() {
         mainWindow = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 600, height: 700),
-            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
@@ -44,6 +44,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         mainWindow.center()
         mainWindow.isReleasedWhenClosed = false
         mainWindow.contentView = NSHostingView(rootView: MainView())
+        mainWindow.delegate = self
+        mainWindow.setContentSize(NSSize(width: 600, height: 700))
     }
     
     @objc private func togglePopover(_ sender: AnyObject?) {
@@ -59,11 +61,28 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     func showMainWindow() {
         popover.performClose(nil)
-        mainWindow.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
+        
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            
+            NSApp.setActivationPolicy(.regular)
+            
+            if self.mainWindow.isMiniaturized {
+                self.mainWindow.deminiaturize(nil)
+            }
+            
+            self.mainWindow.orderFrontRegardless()
+            self.mainWindow.makeKey()
+            
+            NSApp.activate(ignoringOtherApps: true)
+        }
     }
     
     func applicationWillTerminate(_ aNotification: Notification) {
         AppMonitorService.shared.stopMonitoring()
+    }
+    
+    func windowWillClose(_ notification: Notification) {
+        NSApp.setActivationPolicy(.accessory)
     }
 }
